@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil FIT MUNDI — Lemca Iluminação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111318;
+      --surface: #1a1d24;
+      --border:  #2a2d36;
+      --accent:  #36bdf6;
+      --accent2: #0ea5e9;
+      --white:   #ffffff;
+      --gray:    #8b909e;
+      --light:   #f4f5f7;
+      --text:    #1a1d24;
+      --radius:  12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ─── Utilities ────────────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800;
+      line-height: 1.2; color: var(--black); margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--gray); max-width: 580px;
+    }
+
+    /* ─── Image Placeholder ─────────────────────────────── */
+    .img-ph {
+      background: #e4e7ef;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-ph::before,
+    .img-ph::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    .img-ph::before {
+      background: linear-gradient(
+        135deg,
+        transparent calc(50% - 0.5px),
+        #c8cdd8 calc(50% - 0.5px),
+        #c8cdd8 calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
+    }
+    .img-ph::after {
+      background: linear-gradient(
+        -135deg,
+        transparent calc(50% - 0.5px),
+        #c8cdd8 calc(50% - 0.5px),
+        #c8cdd8 calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
+    }
+
+    /* ─── HERO ─────────────────────────────────────────── */
+    .hero {
+      background: var(--black);
+      min-height: 92vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 100px 0 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(54,189,246,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(54,189,246,0.05) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow span {
+      display: inline-block; width: 24px; height: 2px; background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.1; margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #36bdf6, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem; color: rgba(255,255,255,0.65);
+      line-height: 1.7; margin-bottom: 36px; max-width: 480px;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 32px; border-radius: 8px;
+      background: var(--accent); color: var(--black);
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.2s; letter-spacing: 0.2px;
+    }
+    .btn-primary:hover { background: #5dcbf8; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(54,189,246,0.3); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.2s; background: transparent;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Hero visual side */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(54,189,246,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .hero-card-text strong {
+      display: block; font-size: 0.95rem; color: var(--white); font-weight: 600;
+    }
+    .hero-card-text span { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+
+    .hero-stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 16px;
+      text-align: center;
+    }
+    .hero-stat strong { display: block; font-size: 1.5rem; color: var(--accent); font-weight: 800; }
+    .hero-stat span { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+    /* ─── SEGMENTOS ────────────────────────────────────── */
+    .segmentos { background: var(--light); }
+
+    .seg-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .seg-col {
+      background: var(--white);
+      border: 1px solid #e4e7ef;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .seg-col:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+    .seg-col-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .seg-col-body { padding: 24px; }
+
+    .seg-col-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .seg-col-title {
+      font-size: 1.05rem; font-weight: 700; color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .seg-bullets {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .seg-bullets li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.87rem; color: #5a5f70; line-height: 1.5;
+    }
+    .seg-bullets li::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ─── CATÁLOGO DE PERFIS — carrossel ───────────────── */
+    .catalogo { background: var(--white); overflow: hidden; }
+
+    .catalogo-track-wrapper {
+      margin-top: 48px;
+      overflow: hidden;
+      /* fade edges */
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    }
+
+    .catalogo-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: catalogoScroll 32s linear infinite;
+    }
+
+    .catalogo-track:hover { animation-play-state: paused; }
+
+    @keyframes catalogoScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .catalogo-card {
+      width: 260px;
+      flex-shrink: 0;
+      border: 1px solid #e4e7ef;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: var(--white);
+    }
+    .catalogo-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+    .catalogo-card-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .catalogo-card-body { padding: 18px 20px; }
+
+    .catalogo-card-body h3 {
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--black); margin-bottom: 6px;
+    }
+    .catalogo-card-body p {
+      font-size: 0.82rem; color: var(--gray); line-height: 1.55;
+    }
+
+    /* ─── BENEFÍCIOS (ex-PONTOS FORTES) ────────────────── */
+    .beneficios { background: var(--black); }
+    .beneficios .section-label { color: var(--accent); }
+    .beneficios .section-title { color: var(--white); }
+    .beneficios .section-sub { color: rgba(255,255,255,0.5); }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 48px;
+    }
+
+    .beneficios-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+    }
+
+    .beneficios-content { display: flex; flex-direction: column; gap: 24px; }
+
+    .beneficio-item {
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+
+    .beneficio-num {
+      font-size: 0.72rem; font-weight: 800;
+      color: var(--accent); letter-spacing: 1px;
+      background: rgba(54,189,246,0.1);
+      border: 1px solid rgba(54,189,246,0.2);
+      border-radius: 6px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .beneficio-text h4 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .beneficio-text p {
+      font-size: 0.87rem; color: rgba(255,255,255,0.5); line-height: 1.6;
+    }
+
+    /* ─── FORMULÁRIO ───────────────────────────────────── */
+    .formulario { background: var(--white); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: start;
+      margin-top: 0;
+    }
+
+    .form-text h2 { font-size: 1.8rem; font-weight: 800; color: var(--black); margin-bottom: 20px; line-height: 1.25; }
+    .form-text p { font-size: 0.92rem; color: var(--gray); line-height: 1.7; }
+
+    .form-text-badges {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+    }
+    .badge {
+      padding: 6px 14px; border-radius: 99px;
+      background: rgba(54,189,246,0.08);
+      border: 1px solid rgba(54,189,246,0.2);
+      font-size: 0.78rem; font-weight: 600; color: var(--accent2);
+    }
+
+    .form-box {
+      background: var(--light);
+      border: 1px solid #e4e7ef;
+      border-radius: 16px; padding: 36px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: #3a3f50; margin-bottom: 8px;
+    }
+    .form-group label .req { color: var(--accent2); margin-left: 2px; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid #dde0e8; border-radius: 8px;
+      font-family: inherit; font-size: 0.92rem; color: var(--text);
+      background: var(--white); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent2); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px; margin-top: 8px;
+      background: var(--black); color: var(--white);
+      border: none; border-radius: 8px; cursor: pointer;
+      font-family: inherit; font-size: 1rem; font-weight: 700;
+      transition: all 0.2s; letter-spacing: 0.2px;
+    }
+    .form-submit:hover { background: #222; transform: translateY(-1px); }
+
+    .form-disclaimer {
+      margin-top: 14px; font-size: 0.75rem; color: var(--gray); text-align: center;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────── */
+    .footer {
+      background: var(--black); padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      font-size: 1.1rem; font-weight: 800; color: var(--white); letter-spacing: -0.3px;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-link {
+      font-size: 0.82rem; color: var(--accent); text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .footer-link:hover { opacity: 0.75; }
+
+    /* ─── Responsive ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .seg-cols { grid-template-columns: 1fr; }
+      .catalogo-grid { grid-template-columns: repeat(2, 1fr); }
+      .beneficios-grid { grid-template-columns: 1fr; gap: 32px; }
+      .form-grid { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .catalogo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HERO                                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span></span>Linha FIT MUNDI
+        </div>
+        <h1>Perfil Fit<br /><em>Mundi</em></h1>
+        <p>Iluminação de alta performance sob medida para o seu projeto.</p>
+        <div class="hero-ctas">
+          <a href="#formulario" class="btn-primary">
+            Solicite um orçamento
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="https://www.lemca.com.br/led/lampadas-perfil-led-fit-mundi/" target="_blank" class="btn-outline">Ver catálogo completo</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-icon">🔆</div>
+          <div class="hero-card-text">
+            <strong>+25 modelos disponíveis</strong>
+            <span>Sobrepor, embutir, pendente, piso e wall-washer</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">📐</div>
+          <div class="hero-card-text">
+            <strong>Barras de até 3 metros</strong>
+            <span>Cortes precisos para projetos sob medida</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🛡️</div>
+          <div class="hero-card-text">
+            <strong>Difusores com proteção UV</strong>
+            <span>Policarbonato que não amarela com o tempo</span>
+          </div>
+        </div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <strong>36</strong>
+            <span>anos no mercado</span>
+          </div>
+          <div class="hero-stat">
+            <strong>25+</strong>
+            <span>modelos</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3m</strong>
+            <span>barra máxima</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SEGMENTOS — 3 colunas fixas                         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section segmentos">
+  <div class="container">
+    <div class="section-label">Aplicações</div>
+    <h2 class="section-title">Como usar o Perfil FIT MUNDI</h2>
+    <p class="section-sub">Soluções pensadas para cada tipo de projeto — do residencial ao grande varejo.</p>
+
+    <div class="seg-cols">
+
+      <!-- Residencial -->
+      <div class="seg-col">
+        <div class="img-ph seg-col-image"></div>
+        <div class="seg-col-body">
+          <div class="seg-col-label">Residencial</div>
+          <h3 class="seg-col-title">Destaques do projeto</h3>
+          <ul class="seg-bullets">
+            <li>Integração minimalista com linhas de luz contínuas ao longo do ambiente</li>
+            <li>Iluminação para marcenaria em prateleiras, nichos e armários planejados</li>
+            <li>Relaxamento e bem-estar com fitas LED Dim to Warm para ambientes aconchegantes</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Comercial -->
+      <div class="seg-col">
+        <div class="img-ph seg-col-image"></div>
+        <div class="seg-col-body">
+          <div class="seg-col-label">Comercial</div>
+          <h3 class="seg-col-title">Destaques do projeto</h3>
+          <ul class="seg-bullets">
+            <li>Alta produtividade linear com iluminância uniforme e dissipação eficiente de calor</li>
+            <li>Fluxos e caminhos de luz que orientam percursos e reforçam identidade visual</li>
+            <li>Luz de efeito em salas de reunião e lounges com luz direta e indireta</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Varejo -->
+      <div class="seg-col">
+        <div class="img-ph seg-col-image"></div>
+        <div class="seg-col-body">
+          <div class="seg-col-label">Varejo</div>
+          <h3 class="seg-col-title">Destaques do projeto</h3>
+          <ul class="seg-bullets">
+            <li>Banho de luz homogêneo em paredes de exposição, eliminando sombras</li>
+            <li>Experiência de marca com RGBW para vitrines e fachadas interativas</li>
+            <li>Percursos luminosos com perfis de embutir que delimitam setores</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CATÁLOGO DE PERFIS — carrossel contínuo             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section catalogo">
+  <div class="container">
+    <div class="section-label">Catálogo</div>
+    <h2 class="section-title">Conheça as versões dos perfis</h2>
+    <p class="section-sub">Explore os modelos disponíveis e encontre o perfil ideal para o seu projeto.</p>
+  </div>
+
+  <!-- track fora do container para ocupar largura total -->
+  <div class="catalogo-track-wrapper">
+    <div class="catalogo-track">
+
+      <!-- ── 10 itens originais ── -->
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 01 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 02 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 03 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 04 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 05 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 06 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 07 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 08 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 09 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 10 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+
+      <!-- ── duplicata para loop infinito ── -->
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 01 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 02 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 03 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 04 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 05 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 06 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 07 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 08 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 09 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+      <div class="catalogo-card" aria-hidden="true">
+        <div class="img-ph catalogo-card-image"></div>
+        <div class="catalogo-card-body">
+          <h3>Perfil 10 [Placeholder]</h3>
+          <p>Descrição do catálogo — características técnicas e aplicações indicadas.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- BENEFÍCIOS — imagem + bullets                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section beneficios">
+  <div class="container">
+    <div class="section-label">Diferenciais</div>
+    <h2 class="section-title">Por que especificar o FIT MUNDI</h2>
+    <p class="section-sub">Tecnologia, durabilidade e integração em um único ecossistema de iluminação.</p>
+
+    <div class="beneficios-grid">
+
+      <div class="img-ph beneficios-image"></div>
+
+      <div class="beneficios-content">
+
+        <div class="beneficio-item">
+          <span class="beneficio-num">01</span>
+          <div class="beneficio-text">
+            <h4>🛡️ Proteção UV</h4>
+            <p>Difusores de policarbonato com proteção UV que não amarelam com o tempo, mantendo a qualidade visual do projeto por anos.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <span class="beneficio-num">02</span>
+          <div class="beneficio-text">
+            <h4>📐 Customização Total</h4>
+            <p>Barras de até 3 metros que permitem cortes precisos para projetos sob medida. Cada projeto tem sua extensão exata, sem desperdício.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <span class="beneficio-num">03</span>
+          <div class="beneficio-text">
+            <h4>🔗 Ecossistema Lemca</h4>
+            <p>Integração perfeita com fitas LED de alta eficácia e sistemas de automação (DMX, Wi-Fi). Um fornecedor, uma linguagem técnica, zero incompatibilidade.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FORMULÁRIO                                          -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section formulario" id="formulario">
+  <div class="container">
+    <div class="form-grid">
+
+      <div class="form-text">
+        <div class="section-label">Fale com a Lemca</div>
+        <h2>Solicite uma proposta técnica para o seu projeto</h2>
+        <p>A Lemca atende arquitetos, lighting designers e especificadores que buscam soluções técnicas sob medida para projetos residenciais, comerciais e corporativos, de qualquer porte.</p>
+        <p style="margin-top: 12px;">As informações solicitadas ajudam nosso time comercial a compreender as necessidades do seu projeto — aplicação, metragem, prazo e nível de personalização — para oferecer uma proposta técnica assertiva, compatível com a sua especificação.</p>
+        <div class="form-text-badges">
+          <span class="badge">Residencial</span>
+          <span class="badge">Comercial</span>
+          <span class="badge">Grandes empreendimentos</span>
+          <span class="badge">Varejo</span>
+        </div>
+        <div style="margin-top: 32px; padding: 20px; background: #f4f5f7; border-radius: 12px;">
+          <p style="font-size: 0.82rem; color: #5a5f70; margin-bottom: 6px;">Dúvidas? Fale direto conosco:</p>
+          <a href="tel:+551128270600" style="font-size: 1.1rem; font-weight: 700; color: var(--black); text-decoration: none;">(11) 2827-0600</a>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+
+          <div class="form-group">
+            <label>Qual o seu nome? <span class="req">*</span></label>
+            <input type="text" name="nome" placeholder="Seu nome completo" required />
+          </div>
+
+          <div class="form-group">
+            <label>E-mail profissional <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="seu@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Você é: <span class="req">*</span></label>
+            <select name="perfil" required>
+              <option value="" disabled selected>Selecione seu perfil</option>
+              <option>Arquiteto</option>
+              <option>Lighting Designer</option>
+              <option>Profissional de Compras</option>
+              <option>Consumidor final</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Já tem projeto de iluminação? <span class="req">*</span></label>
+              <select name="tem_projeto" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Sim</option>
+                <option>Não</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tipo de projeto: <span class="req">*</span></label>
+              <select name="tipo_projeto" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Residencial</option>
+                <option>Comercial</option>
+                <option>Grandes Empreendimentos</option>
+                <option>Varejo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Conte um pouco sobre o seu projeto</label>
+            <textarea name="descricao" placeholder="Descreva o ambiente, metragem estimada, prazo, e qualquer detalhe relevante para sua especificação..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" id="submit-btn">
+            Enviar solicitação →
+          </button>
+          <p class="form-disclaimer">Seus dados são tratados com sigilo. Sem spam.</p>
+        </form>
+
+        <div id="form-success" style="display:none; text-align:center; padding: 40px 20px;">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">✅</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--black); margin-bottom: 10px;">Solicitação recebida!</h3>
+          <p style="font-size: 0.9rem; color: var(--gray);">Nosso time comercial entrará em contato em até 1 dia útil com uma proposta técnica para o seu projeto.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FOOTER                                              -->
+<!-- ═══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">LEMCA <span>Iluminação</span></div>
+      <p class="footer-copy">© 2025 Lemca Iluminação. Todos os direitos reservados.</p>
+      <a href="https://www.lemca.com.br" target="_blank" class="footer-link">lemca.com.br ↗</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- JS                                                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    // Simulate async send (replace with real endpoint/integration)
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 1200);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
